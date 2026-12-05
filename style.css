@@ -1362,6 +1362,7 @@ a.contact-chip:hover{
 /* [/IDEA #5] */
 
 /* [IDEA #6]: Styled floating Night/Day theme toggle, Copy Email button, and complete Day (light) theme overrides */
+/* [CHANGE #22]: Synced theme-toggle entrance animation (4s delay + 1s fade) with bottom navbar so it does not sit statically during intro */
 .theme-toggle{
     position: fixed;
     top: max(1.6rem, env(safe-area-inset-top));
@@ -1380,7 +1381,10 @@ a.contact-chip:hover{
     font-weight: 500;
     cursor: pointer;
     transition: border-color .25s, transform .25s, background .25s;
+    animation: animate-nav 1s ease-in-out backwards;
+    animation-delay: 4s;
 }
+/* [/CHANGE #22] */
 
 .theme-toggle i{
     font-size: 1.8rem;
@@ -1504,7 +1508,8 @@ body.light-theme .form-status{
 /* [CHANGE #14]: Respect reduced-motion preference by skipping intro zoom delay */
 @media (prefers-reduced-motion: reduce) {
     .box,
-    .nav {
+    .nav,
+    .theme-toggle {
         animation: none;
     }
 }
