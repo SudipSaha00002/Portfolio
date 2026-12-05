@@ -6,9 +6,12 @@
       ".firebaserc",
       ".gitignore",
       ".nojekyll",
+      ".git/**",
+      ".git",
       ".vscode/**",
       ".firebase/**",
       "**/.*",
+      "**/.*/**",
       "**/node_modules/**"
     ],
     "cleanUrls": true,
