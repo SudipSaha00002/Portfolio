@@ -1,0 +1,1512 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700;800;900&display=swap');
+/* [CHANGE #17]: Fixed 3D cube hit-testing on About & Portfolio side faces (keep .section overflow:visible for preserve-3d; disable pointer-events on inactive cube faces & particle canvas) */
+.particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.section > *:not(.particle-canvas) {
+    position: relative;
+    z-index: 2;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    border: none;
+    outline: none;
+    font-family: "Poppins", sans-serif;
+}
+
+:root{
+    --nav-bg-color: rgba(255, 255, 255, .05);
+    --bg-color: #070913;
+    --second-bg-color: #0e1122;
+    --third-bg-color: #181b30;
+    --main-color: #a855f7;
+    --white-color: #fff;
+    --tab-list-color:#7c8594;
+    --gradient-primary: linear-gradient(135deg, #3b82f6, #a855f7);
+}
+
+::selection{
+    background: var(--main-color);
+    color: var(--bg-color);
+}
+
+::-webkit-scrollbar{
+    width: .5rem;
+}
+
+::-webkit-scrollbar-thumb{
+    background: var(--main-color);
+    border-radius: 1rem;
+}
+
+::placeholder{
+    color: var(--white-color);
+}
+
+html{
+    font-size: 62.5%;
+}
+
+body {
+    color: var(--white-color);
+    overflow: hidden;
+    background: var(--bg-color);
+}
+
+p {
+    font-size: 1.6rem;
+}
+
+.nav {
+    position: fixed;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40rem;
+    padding: 1.6rem 0;
+    background: var(--nav-bg-color);
+    backdrop-filter: blur(10px);
+    border-radius: 5rem;
+    z-index: 100;
+    animation: animate-nav 1s ease-in-out backwards;
+    animation-delay: 4s;
+}
+
+@keyframes animate-nav{
+    0% {
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    100%{
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+.nav .nav-list{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.nav-list li{
+    position: relative;
+    display: flex;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-list li:hover,
+.nav-list li.active{
+    color: var(--main-color);
+}
+
+/* [CHANGE #10]: Added pointer-events: none to tooltips and dynamic viewport height (100dvh) + safe-area bottom nav support for iPhone/Samsung browsers */
+.tooltip {
+    position: absolute;
+    top: -4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--main-color);
+    padding: .3rem 1rem;
+    border-radius: .4rem;
+    font-size: 1.6rem;
+    color: var(--bg-color);
+    font-weight: 500;
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.nav-list li:hover .tooltip,
+a:hover .tooltip,
+.portfolio-item:hover .work-info {
+    visibility: visible;
+    opacity: 1;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    perspective: 1500px;
+    perspective-origin: 50%;
+    position: relative;
+}
+
+.box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50% -50vw;
+    transform: rotateY(0deg);
+    transition: 2s;
+    animation: animate-cube 4s ease-in-out backwards;
+}
+
+@keyframes animate-cube{
+    0% {
+        transform: scale(0) rotateY(-360deg);
+    }
+
+    100%{
+        transform: scale(1) rotateY(0deg);
+    }
+}
+
+.section {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    padding: 0 10%;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.section.active {
+    pointer-events: auto;
+}
+/* [/CHANGE #17] */
+
+.home,
+.about{
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 11rem;
+}
+
+.section::-webkit-scrollbar {
+    display: none;
+}
+
+/* [CHANGE #21]: Unified all section backgrounds to match Home (var(--bg-color)) */
+.section:nth-child(even){
+    background: var(--bg-color);
+}
+/* [/CHANGE #21] */
+
+.section.about{
+    transform: translateX(50vw) translateZ(-50vw) rotateY(90deg);
+}
+
+.section.resume{
+    transform: translateZ(-100vw) rotateY(-180deg);
+    transform-origin: 50%;
+}
+
+.section.portfolio{
+    transform: translateX(-50vw) translateZ(-50vw) rotateY(-90deg);
+}
+
+.section.contact{
+    visibility: hidden;
+    transition-delay: .5s;
+}
+
+.section.contact.active{
+    visibility: visible;
+}
+
+.section.contact.action-contact{
+    transition-delay: 1.5s;
+}
+
+.section.contact.action-contact.active{
+    transition-delay: 0s;
+}
+
+/* [CHANGE #11]: Merged duplicate .home, .about selector into main layout rule above */
+/* [/CHANGE #11] */
+
+.home-info h1{
+    font-size: 5.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+}
+
+.home-info h3{
+    font-size: 3rem;
+}
+
+/* [IDEA #1]: Styled availability status pill with pulsing dot and rotating typed-role line */
+.status-pill{
+    display: inline-flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .65rem 1.4rem;
+    margin-bottom: 1.4rem;
+    background: rgba(24, 27, 48, 0.85);
+    border: .1rem solid rgba(168, 85, 247, 0.4);
+    border-radius: 5rem;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    max-width: 100%;
+}
+
+.status-dot{
+    width: .85rem;
+    height: .85rem;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 .8rem rgba(52, 211, 153, 0.8);
+    flex-shrink: 0;
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot{
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: .55;
+        transform: scale(.82);
+    }
+}
+
+.typed-role{
+    margin-top: .5rem;
+    font-size: 2.1rem;
+    font-weight: 600;
+    color: var(--main-color);
+    min-height: 3rem;
+}
+
+.typed-cursor{
+    display: inline-block;
+    margin-left: .2rem;
+    color: #3b82f6;
+    animation: blink-cursor .8s step-end infinite;
+}
+
+@keyframes blink-cursor{
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+/* [/IDEA #1] */
+
+.desc{
+    margin: 1rem 0 2rem;
+}
+
+/* [IDEA #2]: Styled compact hero credential badge pills */
+.hero-badges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.2rem;
+}
+
+.hero-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .65rem 1.3rem;
+    background: var(--third-bg-color);
+    border: .1rem solid rgba(59, 130, 246, 0.35);
+    border-radius: .8rem;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    transition: border-color .25s, transform .25s;
+}
+
+.hero-badge i{
+    font-size: 1.6rem;
+    color: var(--main-color);
+}
+
+.hero-badge:hover{
+    border-color: var(--main-color);
+    transform: translateY(-2px);
+}
+/* [/IDEA #2] */
+
+/* [CHANGE #1]: Allow social icons row to wrap cleanly with 6 GitHub README links */
+.home-info .btn-sci{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+/* [/CHANGE #1] */
+
+.btn {
+    display: inline-flex;
+    padding: 1.2rem 3rem;
+    background: var(--gradient-primary);
+    border-radius: 5rem;
+    box-shadow: 0 0 1.5rem rgba(168, 85, 247, 0.4);
+    font-size: 1.6rem;
+    color: var(--white-color);
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover{
+    box-shadow: 0 0 2.5rem rgba(168, 85, 247, 0.6);
+    transform: translateY(-2px);
+}
+
+/* [CHANGE #2]: Adjusted margin and spacing for expanded 6-icon social bar */
+.home-info .btn-sci .sci{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+}
+
+.home-info .btn-sci .sci a{
+    position: relative;
+    display: inline-flex;
+    padding: .8rem;
+    border: .2rem solid var(--main-color);
+    border-radius: 50%;
+    font-size: 2rem;
+    color: var(--main-color);
+    transition: .3s;
+}
+/* [/CHANGE #2] */
+
+.home-info .btn-sci .sci a:hover{
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: var(--white-color);
+    box-shadow: 0 0 1.5rem rgba(168, 85, 247, 0.4);
+}
+
+.img-box{
+    position: relative;
+    width: 32vw;
+    height: 32vw;
+    background: linear-gradient(135deg, var(--bg-color), var(--main-color));
+    border-radius: 50%;
+    border: .5rem solid var(--main-color);
+    box-shadow: 0 0 2.5rem rgba(168, 85, 247, 0.4);
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    transition: 1s;
+}
+
+/* [CHANGE #19]: Matched About portrait glow and hover glow with Home portrait */
+.img-box.home-img:hover,
+.img-box.about-img:hover{
+    box-shadow: 0 0 8rem rgba(168, 85, 247, 0.6), 0 0 5rem rgba(59, 130, 246, 0.4);
+}
+
+.img-box img{
+    position: absolute;
+    top: 3rem;
+    display: block;
+    width: 85%;
+    object-fit: cover;
+}
+
+/* [CHANGE #21]: Matched About portrait inner gradient start to Home portrait (var(--bg-color)) */
+.img-box.about-img{
+    background: linear-gradient(135deg, var(--bg-color), var(--main-color));
+    box-shadow: 0 0 2.5rem rgba(168, 85, 247, 0.4);
+}
+/* [/CHANGE #21] */
+/* [/CHANGE #19] */
+
+.title{
+    font-size: 4rem;
+    text-align: center;
+}
+
+.about-info .title{
+    text-align: left;
+}
+
+.about-info h3{
+    font-size: 2.5rem;
+    color: var(--main-color);
+    margin-top: -1rem;
+}
+
+.about-info .btn{
+    padding: 1.2rem 4rem;
+}
+
+/* [CHANGE #3]: Added highlight stat cards in About section */
+.about-highlights{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2.2rem;
+}
+
+.highlight-card{
+    background: var(--third-bg-color);
+    border: .1rem solid rgba(168, 85, 247, 0.35);
+    border-radius: .8rem;
+    padding: 1rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 12rem;
+}
+
+.highlight-num{
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.highlight-label{
+    font-size: 1.3rem;
+    color: var(--tab-list-color);
+}
+/* [/CHANGE #3] */
+
+/* [CHANGE #12]: Flex column layout on Resume/Portfolio so .tab-wrapper takes exact remaining height above bottom nav on any screen */
+.resume,
+.portfolio{
+    display: flex;
+    flex-direction: column;
+    padding-top: 2rem;
+    padding-bottom: 10rem;
+}
+/* [/CHANGE #12] */
+
+.tab-box{
+    display: flex;
+    width: 100%;
+    height: 5rem;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 10;
+    transform: translateZ(20px);
+}
+
+.tab-list{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+    border-bottom: .3rem solid var(--tab-list-color);
+    color: var(--tab-list-color);
+    transition: .5s;
+}
+
+.tab-list.resume-list.active,
+.tab-list.portfolio-list.active{
+    border-color: var(--main-color);
+    color: var(--main-color);
+}
+
+/* [IDEA #3]: Updated 4-tab alignment on Resume and compact mobile tab labels so 4 tabs fit cleanly in one row */
+.resume-list{
+    justify-content: center;
+}
+
+.resume-list:nth-child(1){
+    justify-content: flex-start;
+}
+
+.resume-list:nth-child(4){
+    justify-content: flex-end;
+}
+/* [/IDEA #3] */
+
+.tab-list h3{
+    font-size: 2.5rem;
+}
+
+.tab-wrapper{
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    z-index: 1;
+}
+
+/* [CHANGE #4]: Compacted skills grid & icon sizing so all 36 GitHub skills display cleanly; improved grid responsiveness */
+/* [CHANGE #15]: Prevent CSS Grid from squishing overflow:hidden project cards; enforce max-content rows */
+.tab-grid{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(42rem,1fr));
+    grid-auto-rows: max-content;
+    gap: 2rem;
+    align-content: start;
+    padding-bottom: 4rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(.8);
+    z-index: 1;
+}
+/* [/CHANGE #4] */
+
+.tab-grid.resume-box.active,
+.tab-grid.portfolio-box.active{
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+    transition: .5s;
+}
+
+.tab-item{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--third-bg-color);
+    border-radius: .8rem;
+    padding: 2rem;
+}
+
+.tab-item h4{
+    font-size: 2.3rem;
+}
+
+.resume-item h4:nth-child(1),
+.resume-item h4:nth-child(3) {
+    font-size: 1.7rem;
+    color: var(--main-color);
+    font-weight: 400;
+}
+
+.resume-item h4:nth-child(3) {
+    position: relative;
+    color: var(--white-color);
+    margin-left: 2rem;
+}
+
+.resume-item h4:nth-child(3)::before{
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1rem;
+    height: 1rem;
+    background: var(--main-color);
+    border-radius: 50%;
+}
+
+.tab-item p{
+    margin-top: 1rem;
+}
+
+/* [CHANGE #5]: Scaled skill tiles to fit 36 languages, ML frameworks, databases, and tools cleanly */
+.resume-box.skills{
+    grid-template-columns: repeat(auto-fit,minmax(16rem,1fr));
+}
+
+/* [IDEA #4]: Full-width category subheadings inside Resume -> Skills grid */
+.skills-group-title{
+    grid-column: 1 / -1;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--main-color);
+    border-bottom: .1rem solid rgba(168, 85, 247, 0.25);
+    padding-bottom: .6rem;
+    margin-top: 1rem;
+    letter-spacing: .04rem;
+}
+
+.skills-group-title:first-child{
+    margin-top: 0;
+}
+/* [/IDEA #4] */
+
+.resume-box.skills .resume-item{
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.2rem;
+    border: .1rem solid rgba(255, 255, 255, 0.05);
+    transition: .3s;
+}
+
+.resume-box.skills .resume-item:hover{
+    border-color: var(--main-color);
+    transform: translateY(-3px);
+}
+
+.resume-box.skills .resume-item i{
+    font-size: 6.4rem;
+    transition: .3s;
+}
+
+.resume-box.skills .resume-item:hover i{
+    color: var(--main-color);
+}
+
+.resume-box.skills .resume-item p{
+    margin-top: 1rem;
+    font-size: 1.7rem;
+    font-weight: 500;
+}
+/* [/CHANGE #5] */
+
+.portfolio-list:nth-child(2){
+    justify-content: flex-end;
+}
+
+/* [CHANGE #6]: Added project category filter bar and redesigned project cards with category banners and always-visible info (no more repeated portrait images or hidden mobile text) */
+.portfolio-box.work{
+    grid-template-columns: repeat(auto-fit,minmax(32rem,1fr));
+}
+
+.filter-bar{
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: .5rem;
+}
+
+.filter-btn{
+    padding: .8rem 1.8rem;
+    border-radius: 5rem;
+    background: var(--third-bg-color);
+    color: var(--white-color);
+    font-size: 1.4rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: .1rem solid rgba(168, 85, 247, 0.25);
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+    background: var(--gradient-primary);
+    border-color: transparent;
+    box-shadow: 0 0 1.5rem rgba(168, 85, 247, 0.4);
+}
+
+.portfolio-box.work .project-card{
+    position: relative;
+    padding: 0;
+    justify-content: flex-start;
+    min-height: max-content;
+    border: .1rem solid rgba(255, 255, 255, 0.07);
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.portfolio-box.work .project-card.hidden{
+    display: none;
+}
+
+.portfolio-box.work .project-card:hover{
+    transform: translateY(-4px);
+    border-color: var(--main-color);
+    box-shadow: 0 1rem 2.5rem rgba(168, 85, 247, 0.2);
+}
+
+/* [CHANGE #18]: Compacted project card banner and padding so full cards + action buttons fit comfortably on 720p/768p laptops */
+.project-banner{
+    position: relative;
+    height: 8rem;
+    flex-shrink: 0;
+    border-radius: .8rem .8rem 0 0;
+    padding: 1.2rem 1.8rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    overflow: hidden;
+}
+/* [/CHANGE #15] */
+
+.banner-ai{
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.35), rgba(168, 85, 247, 0.45));
+}
+
+.banner-security{
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(168, 85, 247, 0.45));
+}
+
+.banner-systems{
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(59, 130, 246, 0.45));
+}
+
+.banner-web{
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(14, 165, 233, 0.35));
+}
+
+.banner-embedded{
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(168, 85, 247, 0.4));
+}
+
+.project-badge{
+    background: rgba(7, 9, 19, 0.72);
+    border: .1rem solid rgba(255, 255, 255, 0.16);
+    padding: .4rem 1.2rem;
+    border-radius: 5rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--white-color);
+    z-index: 2;
+}
+
+.project-banner > i{
+    font-size: 6.5rem;
+    color: rgba(255, 255, 255, 0.22);
+    transition: transform .3s, color .3s;
+}
+
+.project-card:hover .project-banner > i{
+    transform: scale(1.12);
+    color: rgba(255, 255, 255, 0.38);
+}
+
+.portfolio-item .work-info{
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    visibility: visible;
+    opacity: 1;
+}
+/* [/CHANGE #18] */
+
+.portfolio-item .work-info h4{
+    line-height: 1.25;
+}
+
+.portfolio-item .work-info > p{
+    font-size: 1.45rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-top: .8rem;
+}
+
+.portfolio-item .work-info .tech-used{
+    color: var(--main-color);
+    border-bottom: .1rem solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 1rem;
+    margin-bottom: 1.2rem;
+    margin-top: auto;
+}
+
+.portfolio-item .work-info .tech-used p{
+    font-size: 1.35rem;
+}
+/* [/CHANGE #6] */
+
+.portfolio-item .portfolio-icon a{
+    position: relative;
+    display: inline-flex;
+    padding: 1rem;
+    background: var(--white-color);
+    border-radius: 50%;
+    font-size: 2.5rem;
+    color: var(--bg-color);
+    transition: .3s;
+}
+
+.portfolio-item .work-icon a:hover{
+    background: var(--gradient-primary);
+    color: var(--white-color);
+}
+
+.portfolio-item .work-icon a:nth-child(1){
+    margin-right: 1rem;
+}
+
+.portfolio-item .work-icon a:nth-child(1) i{
+    transform: rotate(135deg);
+}
+
+.portfolio-item .service-icon{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .5rem;
+}
+
+.portfolio-item .service-icon .icon{
+    font-size: 5rem;
+    margin-left: -.3rem;
+    transition: .3s;
+}
+
+.portfolio-item:hover .service-icon .icon{
+    color: var(--main-color);
+}
+
+.portfolio-item:hover .service-icon a{
+    background: var(--gradient-primary);
+}
+
+.portfolio-item .service-icon a i{
+    transform: rotate(-135deg);
+    transition: .3s;
+}
+
+.portfolio-item .service-icon a:hover i{
+    transform: rotate(-180deg);
+}
+
+.portfolio-box.service .portfolio-item h4{
+    transition: .3s;
+}
+
+.portfolio-box.service .portfolio-item:hover h4{
+    color: var(--main-color);
+}
+
+/* [CHANGE #9]: Enabled vertical scrolling on Contact section for shorter laptop viewports */
+/* [CHANGE #20]: Removed the floating scrollbar bar on Contact only and reduced excess bottom padding */
+.contact{
+    padding-top: 2rem;
+    padding-bottom: 9rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+/* [/CHANGE #9] */
+
+/* [CHANGE #7]: Stacked contact chips above contact form and added live status message styling */
+/* [CHANGE #16]: Added bottom clearance and inner scroll on .contact-wrapper so Send Message sits cleanly above floating nav */
+.contact-wrapper{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: 2rem;
+    height: calc(100% - 6rem);
+    overflow-y: auto;
+    padding-bottom: 2rem;
+    scrollbar-width: none;
+}
+
+.contact::-webkit-scrollbar,
+.contact-wrapper::-webkit-scrollbar{
+    display: none;
+}
+/* [/CHANGE #16] */
+/* [/CHANGE #20] */
+
+.contact-details{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 70rem;
+}
+
+.contact-chip{
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+    padding: 1rem 1.6rem;
+    background: var(--third-bg-color);
+    border: .1rem solid rgba(168, 85, 247, 0.3);
+    border-radius: 5rem;
+    color: var(--white-color);
+    font-size: 1.4rem;
+    transition: .3s;
+}
+
+.contact-chip i{
+    font-size: 1.8rem;
+    color: var(--main-color);
+}
+
+a.contact-chip:hover{
+    border-color: var(--main-color);
+    box-shadow: 0 0 1.5rem rgba(168, 85, 247, 0.25);
+    transform: translateY(-2px);
+}
+
+.form-status{
+    margin-top: 1.2rem;
+    font-size: 1.5rem;
+    color: #34d399;
+    min-height: 2.2rem;
+    text-align: center;
+}
+/* [/CHANGE #7] */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 70rem;
+}
+
+.contact-form h3{
+    font-size: 3rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+}
+
+.contact-form .field-box{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    width: 100%;
+}
+
+.contact-form .field-box input,
+.contact-form .field-box textarea{
+    flex: 1 1 30rem;
+    width: 100%;
+    max-width: 100%;
+    padding: 2rem;
+    background: var(--third-bg-color);
+    border: .1rem solid transparent;
+    border-radius: .6rem;
+    font-size: 1.6rem;
+    color: var(--white-color);
+    transition: .3s;
+}
+
+.contact-form .field-box input:focus,
+.contact-form .field-box textarea:focus{
+    border-color: var(--main-color);
+    box-shadow: 0 0 1.5rem rgba(168, 85, 247, 0.25);
+    outline: none;
+}
+
+.contact-form .field-box textarea{
+    height: clamp(12rem, 20vh, 20rem);
+    resize: none;
+}
+
+.contact-form .contact-btn{
+    margin-top: 2rem;
+}
+
+.contact-form .contact-btn .btn{
+    cursor: pointer;
+}
+
+@media screen and (max-width: 1200px) {
+    html{
+        font-size: 55%;
+    }
+}
+
+/* [CHANGE #13]: Expanded tablet/iPad breakpoint to 900px, added safe centering with top-to-bottom scroll, fixed mobile nav safe-area & button layout for Samsung S-series & iPhones */
+@media screen and (max-width: 992px) {
+    .section{
+        padding: 0 4%;
+    }
+
+    .resume,
+    .portfolio{
+        padding-top: 1.5rem;
+        padding-bottom: 10rem;
+    }
+
+    .contact{
+        padding-top: 1.5rem;
+        padding-bottom: 10rem;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    html{
+        font-size: 50%;
+    }
+
+    .nav{
+        width: 90%;
+        max-width: 40rem;
+        border-radius: 5rem;
+        bottom: max(1.2rem, env(safe-area-inset-bottom));
+        padding: 1.4rem 0;
+    }
+
+    .home,
+    .about{
+        flex-direction: column-reverse;
+        justify-content: safe center;
+        gap: 1.6rem;
+        padding-top: 2rem;
+        padding-bottom: 10rem;
+        text-align: center;
+    }
+
+    .about{
+        flex-direction: column;
+    }
+
+    .home-info .btn-sci {
+        justify-content: center;
+    }
+
+    /* [IDEA #1]: Center status pill and scale typed-role cleanly on tablets/phones */
+    .status-pill{
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1.25rem;
+        padding: .6rem 1.2rem;
+    }
+
+    .typed-role{
+        font-size: 1.9rem;
+    }
+    /* [/IDEA #1] */
+
+    /* [IDEA #2]: Center hero credential badges cleanly on tablets and phones */
+    .hero-badges{
+        justify-content: center;
+        gap: .7rem;
+        margin-bottom: 1.8rem;
+    }
+
+    .hero-badge{
+        font-size: 1.2rem;
+        padding: .55rem 1.05rem;
+    }
+    /* [/IDEA #2] */
+
+    .img-box{
+        width: clamp(16rem, 30vw, 23rem);
+        height: clamp(16rem, 30vw, 23rem);
+    }
+
+    .resume,
+    .portfolio{
+        padding-bottom: 10rem;
+    }
+
+    .contact{
+        padding-bottom: 10rem;
+    }
+
+    .about-highlights{
+        justify-content: center;
+    }
+
+    .about-info .title{
+        text-align: center;
+    }
+
+    .tab-grid,
+    .portfolio-box.work{
+        grid-template-columns: repeat(auto-fit,minmax(26rem,1fr));
+    }
+
+    .resume-box.skills{
+        grid-template-columns: repeat(auto-fit,minmax(12rem,1fr));
+    }
+
+    .resume-box.skills .resume-item i{
+        font-size: 5rem;
+    }
+
+    .contact-wrapper{
+        height: calc(100% - 5rem);
+        overflow-y: auto;
+        padding-bottom: 4rem;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .resume,
+    .portfolio{
+        padding-top: 1rem;
+        padding-bottom: 9.5rem;
+    }
+
+    .tab-box{
+        margin-top: 0;
+    }
+
+    .contact{
+        padding-top: 1rem;
+    }
+
+    /* [IDEA #3]: Fit all 4 Resume tabs cleanly on narrow mobile screens */
+    .resume .tab-list h3{
+        font-size: 1.85rem;
+    }
+    /* [/IDEA #3] */
+}
+
+@media screen and (max-width: 480px) {
+    .nav{
+        width: 94%;
+        max-width: 36rem;
+        border-radius: 5rem;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .home-info,
+    .about-info{
+        text-align: center;
+    }
+
+    .home-info h1{
+        font-size: clamp(3.4rem, 10vw, 4.8rem);
+    }
+
+    .home-info h3{
+        font-size: clamp(2rem, 5.5vw, 2.6rem);
+    }
+
+    .home-info .btn-sci{
+        justify-content: center;
+        gap: 1.2rem;
+    }
+
+    .home-info .btn-sci .btn{
+        padding: 1.1rem 2.2rem;
+        font-size: 1.45rem;
+    }
+
+    .home-info .btn-sci .sci{
+        width: 100%;
+        justify-content: center;
+    }
+
+    .img-box{
+        width: clamp(16rem, 42vw, 21rem);
+        height: clamp(16rem, 42vw, 21rem);
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .img-box{
+        width: 15rem;
+        height: 15rem;
+    }
+
+    .tab-list h3{
+        font-size: 2rem;
+    }
+}
+
+/* [IDEA #5]: Styled clickable project cards and Case-Study Modal overlay */
+.portfolio-box.work .project-card{
+    cursor: pointer;
+}
+
+.project-modal{
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(7, 9, 19, 0.8);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.project-modal.open{
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-card{
+    width: 100%;
+    max-width: 62rem;
+    max-height: 86vh;
+    max-height: 86dvh;
+    overflow-y: auto;
+    background: var(--second-bg-color);
+    border: .1rem solid rgba(168, 85, 247, 0.45);
+    border-radius: 1.4rem;
+    padding: 2.4rem;
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.6);
+    transform: scale(.95);
+    transition: transform .25s ease;
+}
+
+.project-modal.open .modal-card{
+    transform: scale(1);
+}
+
+.modal-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.modal-close{
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    background: var(--third-bg-color);
+    color: var(--white-color);
+    font-size: 2.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: .1rem solid rgba(255, 255, 255, 0.14);
+    transition: background .2s, border-color .2s;
+}
+
+.modal-close:hover{
+    background: var(--main-color);
+    border-color: transparent;
+}
+
+.modal-title{
+    font-size: 2.6rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-summary{
+    font-size: 1.5rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 1.8rem;
+}
+
+.modal-section{
+    margin-bottom: 1.8rem;
+}
+
+.modal-section h5{
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: .06rem;
+    color: var(--main-color);
+    margin-bottom: .8rem;
+}
+
+.modal-highlights{
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+}
+
+.modal-highlights li{
+    position: relative;
+    padding-left: 1.8rem;
+    font-size: 1.45rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+}
+
+.modal-highlights li::before{
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--main-color);
+}
+
+.modal-tech{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+}
+
+.modal-tech-chip{
+    padding: .45rem 1.2rem;
+    background: var(--third-bg-color);
+    border: .1rem solid rgba(59, 130, 246, 0.35);
+    border-radius: 5rem;
+    font-size: 1.3rem;
+    color: #e2e8f0;
+}
+
+.modal-links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 2rem;
+}
+
+.modal-links .btn{
+    padding: 1rem 2.2rem;
+    font-size: 1.45rem;
+    gap: .7rem;
+    align-items: center;
+}
+
+.modal-links .btn .bx-arrow-back{
+    transform: rotate(135deg);
+}
+/* [/IDEA #5] */
+
+/* [IDEA #6]: Styled floating Night/Day theme toggle, Copy Email button, and complete Day (light) theme overrides */
+.theme-toggle{
+    position: fixed;
+    top: max(1.6rem, env(safe-area-inset-top));
+    right: 2rem;
+    z-index: 120;
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .85rem 1.5rem;
+    background: var(--nav-bg-color);
+    backdrop-filter: blur(10px);
+    border: .1rem solid rgba(168, 85, 247, 0.4);
+    border-radius: 5rem;
+    color: var(--white-color);
+    font-size: 1.4rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .25s, transform .25s, background .25s;
+}
+
+.theme-toggle i{
+    font-size: 1.8rem;
+    color: var(--main-color);
+}
+
+.theme-toggle:hover{
+    border-color: var(--main-color);
+    transform: translateY(-2px);
+}
+
+.copy-email-btn{
+    cursor: pointer;
+}
+
+.copy-email-btn:hover{
+    border-color: var(--main-color);
+    box-shadow: 0 0 1.5rem rgba(168, 85, 247, 0.25);
+    transform: translateY(-2px);
+}
+
+body.light-theme{
+    --nav-bg-color: rgba(255, 255, 255, 0.85);
+    --bg-color: #f8fafc;
+    --second-bg-color: #eef2ff;
+    --third-bg-color: #ffffff;
+    --white-color: #0f172a;
+    --tab-list-color: #64748b;
+}
+
+body.light-theme .nav{
+    border: .1rem solid rgba(15, 23, 42, 0.12);
+    box-shadow: 0 .8rem 2.4rem rgba(15, 23, 42, 0.08);
+}
+
+body.light-theme .btn,
+body.light-theme .filter-btn.active,
+body.light-theme .home-info .btn-sci .sci a:hover,
+body.light-theme .portfolio-item .work-icon a:hover,
+body.light-theme .modal-close:hover{
+    color: #ffffff;
+}
+
+body.light-theme .tooltip{
+    color: #ffffff;
+}
+
+body.light-theme .status-pill{
+    background: rgba(255, 255, 255, 0.9);
+    color: #1e293b;
+}
+
+body.light-theme .hero-badge,
+body.light-theme .modal-tech-chip{
+    color: #1e293b;
+}
+
+body.light-theme .tab-item,
+body.light-theme .contact-form .field-box input,
+body.light-theme .contact-form .field-box textarea{
+    border: .1rem solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 .4rem 1.4rem rgba(15, 23, 42, 0.05);
+}
+
+body.light-theme .resume-item h4:nth-child(3){
+    color: #334155;
+}
+
+body.light-theme .portfolio-item .work-info > p,
+body.light-theme .modal-summary,
+body.light-theme .modal-highlights li{
+    color: #334155;
+}
+
+body.light-theme .portfolio-item .work-info .tech-used{
+    border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+body.light-theme .project-badge{
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+body.light-theme .project-banner > i{
+    color: rgba(15, 23, 42, 0.16);
+}
+
+body.light-theme .portfolio-item .portfolio-icon a{
+    background: #0f172a;
+    color: #ffffff;
+}
+
+body.light-theme .project-modal{
+    background: rgba(15, 23, 42, 0.45);
+}
+
+body.light-theme .modal-card{
+    background: #ffffff;
+    box-shadow: 0 2rem 5rem rgba(15, 23, 42, 0.2);
+}
+
+body.light-theme .modal-close{
+    border-color: rgba(15, 23, 42, 0.15);
+}
+
+body.light-theme .form-status{
+    color: #059669;
+}
+
+@media screen and (max-width: 600px) {
+    .theme-toggle{
+        top: max(1rem, env(safe-area-inset-top));
+        right: 1.2rem;
+        padding: .65rem 1.1rem;
+        font-size: 1.25rem;
+    }
+}
+/* [/IDEA #6] */
+
+/* [CHANGE #14]: Respect reduced-motion preference by skipping intro zoom delay */
+@media (prefers-reduced-motion: reduce) {
+    .box,
+    .nav {
+        animation: none;
+    }
+}
+/* [/CHANGE #14] */
+/* [/CHANGE #13] */

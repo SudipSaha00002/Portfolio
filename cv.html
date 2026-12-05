@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudip Kumar Saha — Curriculum Vitae</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- [CHANGE #1]: Loaded clean academic serif + sans fonts (Crimson Pro & Lato) matching classic LaTeX CV typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- [/CHANGE #1] -->
+    <style>
+        /* [CHANGE #10]: Updated CV styles to single-column ATS-safe layout (clean linear PDF text order, standard section headings, preserved 1-page A4 polish) */
+        @page {
+            size: A4;
+            margin: 8mm 12.5mm;
+        }
+
+        :root {
+            --ink: #1a1a1a;
+            --muted: #4b5563;
+            --accent: #274c77;
+            --rule: #94a3b8;
+            --paper: #ffffff;
+            --screen-bg: #eef2f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--screen-bg);
+            color: var(--ink);
+            font-family: "Crimson Pro", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+            font-size: 9.45pt;
+            line-height: 1.22;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            background: rgba(14, 17, 34, 0.92);
+            backdrop-filter: blur(8px);
+            font-family: "Lato", system-ui, sans-serif;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+        }
+
+        .toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .toolbar-btn.primary {
+            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            color: #ffffff;
+        }
+
+        .toolbar-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .toolbar-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 18px auto 28px;
+            padding: 8mm 12.5mm;
+            background: var(--paper);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+        }
+
+        /* [CHANGE #13]: Restored classic two-column CV header matching previous layout */
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 6px;
+        }
+
+        .cv-name {
+            font-size: 22.5pt;
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -0.2px;
+            margin-bottom: 3px;
+            color: #111827;
+        }
+
+        .cv-subtitle {
+            font-size: 9.25pt;
+            line-height: 1.24;
+            color: var(--ink);
+        }
+
+        .cv-contact {
+            text-align: right;
+            font-size: 9.25pt;
+            line-height: 1.3;
+        }
+
+        .cv-contact a,
+        .entry-sub a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-thickness: 0.6px;
+            text-underline-offset: 2px;
+        }
+
+        .cv-contact a:hover,
+        .entry-sub a:hover {
+            color: var(--accent);
+        }
+        /* [/CHANGE #13] */
+
+        /* [CHANGE #22]: Tightened vertical rhythm so 3 separate Experience entries + 5 Projects + Education fit cleanly on 1 A4 page */
+        .cv-section {
+            margin-top: 4.5px;
+        }
+
+        .section-heading {
+            font-family: "Lato", system-ui, sans-serif;
+            font-size: 8.2pt;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--accent);
+            border-bottom: 0.75px solid var(--rule);
+            padding-bottom: 1px;
+            margin-bottom: 3px;
+        }
+
+        .summary-text {
+            font-size: 9.1pt;
+            line-height: 1.22;
+            color: var(--ink);
+        }
+
+        /* Entries */
+        .entry {
+            margin-bottom: 3.8px;
+            break-inside: avoid;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .entry-title {
+            font-size: 9.85pt;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .entry-date {
+            font-size: 8.9pt;
+            font-style: italic;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .entry-sub {
+            font-size: 8.95pt;
+            font-style: italic;
+            color: #374151;
+            margin-bottom: 1px;
+        }
+
+        .entry-plain {
+            font-size: 8.95pt;
+            line-height: 1.22;
+            color: var(--ink);
+        }
+
+        .entry-list {
+            list-style-type: disc;
+            padding-left: 14px;
+            margin: 0;
+        }
+
+        .entry-list li {
+            font-size: 8.9pt;
+            line-height: 1.2;
+            margin-bottom: 1px;
+            text-align: left;
+        }
+
+        /* Single-column ATS-safe skills lines */
+        .skills-list {
+            font-size: 8.95pt;
+            line-height: 1.24;
+        }
+
+        .skills-row {
+            margin-bottom: 1.2px;
+        }
+        /* [/CHANGE #22] */
+
+        .skills-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .skills-label {
+            font-family: "Lato", system-ui, sans-serif;
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        /* [CHANGE #28]: Added responsive screen-only styles so cv.html fits cleanly on smartphones and iPads without affecting A4 PDF printing */
+        @media screen and (max-width: 820px) {
+            .page {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 16px;
+                box-shadow: none;
+            }
+
+            .cv-header,
+            .entry-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .cv-contact {
+                text-align: left;
+            }
+        }
+        /* [/CHANGE #28] */
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .page {
+                width: auto;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+        }
+        /* [/CHANGE #10] */
+    </style>
+</head>
+
+<body>
+    <div class="toolbar no-print">
+        <a href="index.html" class="toolbar-btn secondary">&larr; Back to Portfolio</a>
+        <a href="Sudip_Kumar_Saha_CV.pdf" download="Sudip_Kumar_Saha_CV.pdf" class="toolbar-btn primary">Download PDF</a>
+        <button type="button" class="toolbar-btn secondary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <!-- [CHANGE #11]: Restructured CV with verbatim ATS headings (Summary, Experience, Projects, Education, Skills), clean single-column contact line, explicit dated roles, strong action verbs, and quantified bullets -->
+    <main class="page">
+        <!-- [CHANGE #13]: Restored previous two-column header with clean ATS-friendly location, phone, email, GitHub, and LinkedIn -->
+        <header class="cv-header">
+            <div>
+                <h1 class="cv-name">Sudip Kumar Saha</h1>
+                <div class="cv-subtitle">
+                    B.Sc. in Computer Science &amp; Engineering<br>
+                    Bangladesh University of Engineering &amp; Technology<br>
+                    Dhaka, Bangladesh<br>
+                    +880 1757-111476
+                </div>
+            </div>
+            <div class="cv-contact">
+                <a href="mailto:sudipsaha00002@gmail.com">sudipsaha00002@gmail.com</a><br>
+                <a href="https://sudipsaha00002.github.io" target="_blank" rel="noopener noreferrer">sudipsaha00002.github.io</a><br>
+                <a href="https://github.com/SudipSaha00002" target="_blank" rel="noopener noreferrer">github.com/SudipSaha00002</a><br>
+                <a href="https://www.linkedin.com/in/sudip-kumar-saha" target="_blank" rel="noopener noreferrer">linkedin.com/in/sudip-kumar-saha</a>
+            </div>
+        </header>
+        <!-- [/CHANGE #13] -->
+
+        <!-- [CHANGE #12]: Applied YouTube resume tips (3-second impact Summary, Skills moved near top and categorized into Languages/Frameworks/Databases/Tools) -->
+        <section class="cv-section">
+            <h2 class="section-heading">Summary</h2>
+            <!-- [CHANGE #25]: Tightened Summary by 4 words to avoid 3rd-line wrap when adding Linkify project -->
+            <p class="summary-text">
+                Software Engineer and AI/ML Researcher targeting ML, Systems, and Full-Stack roles. Engineered 20&ndash;30% lossless RTOS compression under 4 KB RAM with Samsung R&amp;D, federated clinical risk models, an 8086 compiler, and full-stack apps across 30+ repos.
+            </p>
+            <!-- [/CHANGE #25] -->
+        </section>
+
+        <section class="cv-section">
+            <h2 class="section-heading">Skills</h2>
+            <!-- [CHANGE #17]: Added ONNX, Hydra, LightGBM, and other verified project/GitHub stack tools in the 4-row format -->
+            <div class="skills-list">
+                <div class="skills-row">
+                    <span class="skills-label">Languages:</span>
+                    C, C++, Python, Java, TypeScript, JavaScript, Dart, SQL, Bash
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Frameworks &amp; ML:</span>
+                    PyTorch, Scikit-learn, LightGBM, XGBoost, CatBoost, TensorFlow, FastAPI, React, Node.js, NestJS, Flutter
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Databases &amp; Systems:</span>
+                    PostgreSQL, MongoDB, MySQL, Oracle, Docker, Linux, xv6, ATmega32, Arduino
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Tools:</span>
+                    Git, ONNX, Hydra, ANTLR4, Flex, PlatformIO, Gradio, Postman, LaTeX
+                </div>
+            </div>
+            <!-- [/CHANGE #17] -->
+        </section>
+        <!-- [/CHANGE #12] -->
+
+        <section class="cv-section">
+            <h2 class="section-heading">Experience</h2>
+
+            <!-- [CHANGE #20]: Replaced only "Embedded Systems Researcher" with "Lossless Compression of Sensor Data for RTOS Devices" while keeping "— Samsung R&D Collaboration" -->
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Lossless Compression of Sensor Data for RTOS Devices &mdash; Samsung R&amp;D Collaboration</span>
+                    <span class="entry-date">2025 &ndash; 2026</span>
+                </div>
+                <div class="entry-sub">Dept. of CSE, BUET &amp; Samsung R&amp;D &middot; Dhaka, Bangladesh &middot; Paper Submitted (Under Review)</div>
+                <ul class="entry-list">
+                    <li>Designed Pattern Substitution with Pretrained Dictionary + Huffman Coding targeting ~1 KB wearable sensor packets on memory-constrained RTOS devices.</li>
+                    <li>Achieved 20&ndash;30% lossless compression ratio while staying under a strict 4 KB RAM budget across benchmarked wearable sensor streams.</li>
+                </ul>
+            </div>
+            <!-- [/CHANGE #20] -->
+
+            <!-- [CHANGE #21]: Split the two research topics into separate Experience entries and removed "BUET CSE Research" attribution -->
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Calibration Drift Mitigation in Federated Clinical Risk Scoring</span>
+                    <span class="entry-date">2026</span>
+                </div>
+                <div class="entry-sub">Independent Research &middot; Federated Learning &amp; Health Informatics &middot; Paper Submitted (Under Review)</div>
+                <ul class="entry-list">
+                    <li>Developed an output-space KL-regularization framework over a shared non-sensitive reference cohort across 5 seeds, reducing inter-client calibration drift while preserving macro-F1.</li>
+                    <li>Evaluated cross-site probability alignment under non-IID clinical partitioning and synthetic measurement heterogeneity in Python and PyTorch.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Temporal Relevance Signals in Document Triage</span>
+                    <span class="entry-date">2026</span>
+                </div>
+                <div class="entry-sub">Independent Research &middot; Information Retrieval &middot; Paper Submitted (Under Review)</div>
+                <ul class="entry-list">
+                    <li>Investigated corpus-growth confounding across 5 rounds of biomedical retrieval, isolating linear document-triage gains across 10&ndash;50% assessment budgets.</li>
+                    <li>Built reproducible Python and Scikit-learn pipelines comparing linear and GBDT triage models (blind review).</li>
+                </ul>
+            </div>
+            <!-- [/CHANGE #21] -->
+        </section>
+
+        <section class="cv-section">
+            <h2 class="section-heading">Projects</h2>
+
+            <!-- [CHANGE #24]: Removed "BUET " prefix from the 5 course subtitles in Projects -->
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Skin Cancer Detection &mdash; Two-Stage CNN &rarr; GBDT Stacking Pipeline</span>
+                    <span class="entry-date">2026</span>
+                </div>
+                <div class="entry-sub">
+                    Machine Learning Course &middot; ISIC 2024 Kaggle Competition &middot;
+                    <a href="https://github.com/SudipSaha00002/Skin-Cancer-Detection" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+                    <a href="https://huggingface.co/spaces/RudraShivm/skin-cancer-detection-demo" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                </div>
+                <ul class="entry-list">
+                    <li>Engineered a multimodal pipeline fusing dermoscopic images with 42 clinical features via PyTorch Lightning and Hydra across 5-fold patient-level cross-validation.</li>
+                    <li>Stacked out-of-fold CNN features with 3 GBDTs (LightGBM, XGBoost, CatBoost), exported INT8 ONNX, and deployed Gradio.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Indirect Prompt Injection via RAG (KlaudeXD Security Lab)</span>
+                    <span class="entry-date">2026</span>
+                </div>
+                <div class="entry-sub">
+                    Cyber Security Course &middot; Team of 2 &middot; FastAPI, React, Ollama &middot;
+                    <a href="https://github.com/SudipSaha00002/CSE-406-Indirect-Prompt-Injection" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+                <ul class="entry-list">
+                    <li>Led attack payload and C2 exfiltration design against an employee RAG agent, benchmarking 2 defense mechanisms (Spotlighting and NB-TPG) via ASR, Poison@1, and tool block rates.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">C-Like Compiler &amp; 8086 Intermediate Code Generator</span>
+                    <span class="entry-date">2025</span>
+                </div>
+                <div class="entry-sub">
+                    Compiler Sessional &middot; C++17, Flex, ANTLR4, Java 11, Maven &middot;
+                    <a href="https://github.com/SudipSaha00002/CSE-310-Compiler" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+                <ul class="entry-list">
+                    <li>Built a 4-phase compiler featuring a scoped Symbol Table (benchmarking 5 hash functions), Flex lexer, ANTLR4 parser, and Java AST-visitor 8086 assembly generator with peephole optimization.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Vyas &mdash; Strategy Card-Controlled Line-Following Robot</span>
+                    <span class="entry-date">2025</span>
+                </div>
+                <div class="entry-sub">
+                    Embedded Systems Course &middot; Team of 3 &middot; ATmega32, PlatformIO, Expo &middot;
+                    <a href="https://github.com/SudipSaha00002/Vyas" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+                    <a href="https://github.com/SudipSaha00002/Vyas-App" target="_blank" rel="noopener noreferrer">Companion App</a>
+                </div>
+                <ul class="entry-list">
+                    <li>Constructed an autonomous robot game on 1 ATmega32 microcontroller (QTR-8A array, TB6612FNG driver) executing QR/strategy card actions via Bluetooth/USART in AVR C++, paired with a React Native app.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Chain Reaction Game &mdash; AI Engine with Minimax &amp; Alpha-Beta Pruning</span>
+                    <span class="entry-date">2025</span>
+                </div>
+                <div class="entry-sub">
+                    Artificial Intelligence Course &middot; Flutter, Dart &middot;
+                    <a href="https://github.com/SudipSaha00002/Chain-Reaction-Game" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+                <ul class="entry-list">
+                    <li>Created a cross-platform Flutter and Dart strategy game supporting 3 play modes and 3 board sizes (6&times;5, 9&times;6, 10&times;8) powered by tunable Minimax with Alpha-Beta pruning, released as an Android APK.</li>
+                </ul>
+            </div>
+
+            <!-- [CHANGE #25]: Added Linkify Supply Chain Management project in Projects section -->
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">Linkify &mdash; Supply Chain Management System</span>
+                    <span class="entry-date">2024</span>
+                </div>
+                <div class="entry-sub">
+                    Database Course &middot; React.js, Node.js, Express, PostgreSQL &middot;
+                    <a href="https://github.com/SudipSaha00002/Linkify" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+                    <a href="https://vermillion-marzipan-f7ee38.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                </div>
+                <ul class="entry-list">
+                    <!-- [CHANGE #26]: Removed "in 5 weeks" from Linkify bullet -->
+                    <li>Built a full-stack supply chain platform across 4 roles (Retailer, Warehouse, Production, Supplier) with inventory, order flow, and invoice tracking.</li>
+                    <!-- [/CHANGE #26] -->
+                </ul>
+            </div>
+            <!-- [/CHANGE #25] -->
+            <!-- [/CHANGE #24] -->
+        </section>
+
+        <section class="cv-section">
+            <h2 class="section-heading">Education</h2>
+            <div class="entry">
+                <div class="entry-top">
+                    <span class="entry-title">B.Sc. in Computer Science &amp; Engineering &mdash; CGPA: 3.59 / 4.00</span>
+                    <span class="entry-date">2022 &ndash; Present</span>
+                </div>
+                <!-- [CHANGE #27]: Removed "Dhaka, Bangladesh · English (Professional), Bengali (Native)" from Education subtitle -->
+                <div class="entry-sub">Bangladesh University of Engineering &amp; Technology (BUET)</div>
+                <!-- [/CHANGE #27] -->
+                <p class="entry-plain">Coursework: Machine Learning, Artificial Intelligence, Cyber Security, Operating Systems, Compiler Design, Computer Networks, Information System Design, Database Systems, Computer Architecture, Algorithms.</p>
+            </div>
+        </section>
+    </main>
+    <!-- [/CHANGE #11] -->
+</body>
+
+</html>

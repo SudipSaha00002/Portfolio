@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- [CHANGE #1]: Updated page title and added meta description tailored to GitHub profile (BUET CSE, AI/ML & Full-Stack) -->
+    <!-- [CHANGE #19]: Added SVG favicon, canonical link, and Open Graph / Twitter Card metadata for live web sharing -->
+    <meta name="description" content="Portfolio of Sudip Kumar Saha — CSE Undergraduate at BUET specializing in AI/ML Research, Full-Stack Web Development, Systems Engineering, and Embedded Robotics.">
+    <title>Sudip Kumar Saha | CSE @ BUET Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="canonical" href="https://sudipsaha00002.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sudipsaha00002.github.io/">
+    <meta property="og:title" content="Sudip Kumar Saha | CSE @ BUET Portfolio">
+    <meta property="og:description" content="BUET CSE Undergraduate specializing in AI/ML Research, Systems &amp; Compiler Engineering, Cybersecurity, Full-Stack Web Apps, and Embedded Robotics.">
+    <meta property="og:image" content="https://sudipsaha00002.github.io/img.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sudip Kumar Saha | CSE @ BUET Portfolio">
+    <meta name="twitter:description" content="BUET CSE Undergraduate specializing in AI/ML Research, Systems &amp; Compiler Engineering, Cybersecurity, Full-Stack Web Apps, and Embedded Robotics.">
+    <meta name="twitter:image" content="https://sudipsaha00002.github.io/img.png">
+    <!-- [/CHANGE #19] -->
+    <!-- [/CHANGE #1] -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- [IDEA #6]: Added Night / Day theme toggle button in top-right corner -->
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to Day theme">
+        <i class='bx bx-sun' id="theme-icon"></i>
+        <span id="theme-label">Day</span>
+    </button>
+    <!-- [/IDEA #6] -->
+
+    <nav class="nav">
+        <ul class="nav-list">
+            <li class="active">
+                <i class='bx bx-home-alt'></i>
+                <span class="tooltip">Home</span>
+            </li>
+            <li>
+                <i class='bx bx-user'></i>
+                <span class="tooltip">About</span>
+            </li>
+            <li>
+                <i class='bx bx-detail'></i>
+                <span class="tooltip">Resume</span>
+            </li>
+            <li>
+                <i class='bx bx-briefcase'></i>
+                <span class="tooltip">Portfolio</span>
+            </li>
+            <li>
+                <i class='bx bx-envelope'></i>
+                <span class="tooltip">Contact</span>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="box">
+            <!-- HOME SECTION -->
+            <section class="section home active">
+                <canvas class="particle-canvas"></canvas>
+                <div class="home-info">
+                    <!-- [IDEA #1]: Added availability status pill above greeting -->
+                    <div class="status-pill">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Open to AI/ML Research &middot; SWE Internships &middot; Collaborations</span>
+                    </div>
+                    <!-- [/IDEA #1] -->
+                    <h3>Hello, I'm</h3>
+                    <h1>Sudip Kumar Saha</h1>
+                    <!-- [CHANGE #2]: Updated headline, bio, location badge, action buttons, and social links (added Gmail & Facebook from GitHub README) -->
+                    <!-- [CHANGE #17]: Removed "@ BUET & Developer" from front-page subtitle -->
+                    <h3>CSE Undergraduate</h3>
+                    <!-- [/CHANGE #17] -->
+                    <!-- [IDEA #1]: Added rotating typewriter role line under CSE Undergraduate -->
+                    <p class="typed-role">
+                        <span id="typed-role-text">AI/ML Researcher</span><span class="typed-cursor" aria-hidden="true">|</span>
+                    </p>
+                    <!-- [/IDEA #1] -->
+                    <p class="desc">
+                        Undergraduate Computer Science and Engineering student at BUET (Dhaka, Bangladesh) focused on
+                        AI/ML Research, Full-Stack Web Development, Systems &amp; Compiler Engineering, Cybersecurity, and
+                        Embedded Robotics.
+                    </p>
+                    <!-- [IDEA #2]: Added 4 compact credential badge pills above Home CTA buttons -->
+                    <div class="hero-badges">
+                        <span class="hero-badge"><i class='bx bxs-graduation'></i> BUET CSE</span>
+                        <span class="hero-badge"><i class='bx bx-chip'></i> Samsung R&amp;D Collaborator</span>
+                        <span class="hero-badge"><i class='bx bx-file'></i> 3 Submitted Papers</span>
+                        <span class="hero-badge"><i class='bx bx-git-branch'></i> 30+ GitHub Repos</span>
+                    </div>
+                    <!-- [/IDEA #2] -->
+                    <div class="btn-sci">
+                        <!-- [CHANGE #10]: Linked CV viewer/PDF alongside Explore Projects CTA -->
+                        <a href="cv.html" target="_blank" rel="noopener noreferrer" class="btn">View / Print CV</a>
+                        <a href="#portfolio" class="btn nav-jump" data-section="3">Explore Projects</a>
+                        <!-- [/CHANGE #10] -->
+                        <!-- [CHANGE #16]: Removed Facebook, Twitter/X, and YouTube links from front-page social bar, keeping GitHub, LinkedIn, and Email -->
+                        <div class="sci">
+                            <a href="https://github.com/SudipSaha00002" target="_blank" rel="noopener noreferrer">
+                                <i class='bx bxl-github'></i>
+                                <span class="tooltip">GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/sudip-kumar-saha" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class='bx bxl-linkedin'></i>
+                                <span class="tooltip">LinkedIn</span>
+                            </a>
+                            <a href="mailto:sudipsaha00002@gmail.com">
+                                <i class='bx bx-envelope'></i>
+                                <span class="tooltip">Email</span>
+                            </a>
+                        </div>
+                        <!-- [/CHANGE #16] -->
+                    </div>
+                    <!-- [/CHANGE #2] -->
+                </div>
+                <div class="img-wrapper">
+                    <div class="img-box home-img">
+                        <!-- [CHANGE #19]: Serve fast 137 KB WebP portrait with PNG fallback -->
+                        <picture style="display:contents;">
+                            <source srcset="img.webp" type="image/webp">
+                            <img src="img.png" alt="Sudip Kumar Saha" decoding="async">
+                        </picture>
+                        <!-- [/CHANGE #19] -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT SECTION -->
+            <section class="section about">
+                <canvas class="particle-canvas"></canvas>
+                <div class="img-wrapper">
+                    <div class="img-box about-img">
+                        <!-- [CHANGE #19]: Serve fast 137 KB WebP portrait with PNG fallback -->
+                        <picture style="display:contents;">
+                            <source srcset="img.webp" type="image/webp">
+                            <img src="img.png" alt="Sudip Kumar Saha" loading="lazy" decoding="async">
+                        </picture>
+                        <!-- [/CHANGE #19] -->
+                    </div>
+                </div>
+                <div class="about-info">
+                    <h2 class="title">About Me</h2>
+                    <!-- [CHANGE #3]: Updated About subtitle, detailed narrative reflecting BUET CSE, IR research, systems, and GitHub stats highlights, and wired "View Resume" button -->
+                    <h3>AI/ML Researcher &amp; Software Engineer</h3>
+                    <!-- [CHANGE #12]: Generalized under-review paper reference for blind-review safety and added Samsung R&D RTOS research -->
+                    <p class="desc">
+                        I am a Computer Science and Engineering undergraduate at Bangladesh University of Engineering and
+                        Technology (BUET), based in Dhaka, Bangladesh. Across 30+ public repositories and ongoing
+                        research, my work spans RTOS sensor data compression (Samsung R&amp;D collaboration), information
+                        retrieval (paper under review), multimodal deep learning (ISIC skin lesion classification),
+                        RAG indirect prompt injection security, a 4-phase C-like compiler targeting 8086 assembly,
+                        xv6 OS kernel extensions, full-stack web apps, and autonomous Arduino robotics.
+                    </p>
+                    <!-- [/CHANGE #12] -->
+                    <div class="about-highlights">
+                        <div class="highlight-card">
+                            <span class="highlight-num">30+</span>
+                            <span class="highlight-label">Public Repos</span>
+                        </div>
+                        <div class="highlight-card">
+                            <span class="highlight-num">BUET</span>
+                            <span class="highlight-label">CSE Undergrad</span>
+                        </div>
+                        <div class="highlight-card">
+                            <span class="highlight-num">AI &amp; Sys</span>
+                            <span class="highlight-label">Core Focus</span>
+                        </div>
+                    </div>
+                    <a href="#resume" class="btn nav-jump" data-section="2">View Resume</a>
+                    <!-- [/CHANGE #3] -->
+                </div>
+            </section>
+
+            <!-- RESUME SECTION -->
+            <section class="section resume">
+                <canvas class="particle-canvas"></canvas>
+                <h2 class="title">Resume</h2>
+                <div class="tab-box">
+                    <div class="tab-list resume-list active">
+                        <h3>Experience</h3>
+                    </div>
+                    <!-- [IDEA #3]: Added dedicated Research tab inside Resume -->
+                    <div class="tab-list resume-list">
+                        <h3>Research</h3>
+                    </div>
+                    <!-- [/IDEA #3] -->
+                    <div class="tab-list resume-list">
+                        <h3>Skills</h3>
+                    </div>
+                    <div class="tab-list resume-list">
+                        <h3>Education</h3>
+                    </div>
+                </div>
+                <div class="tab-wrapper">
+                    <!-- [CHANGE #4]: Updated Experience items to reflect actual GitHub timeline & projects (IR Research, AI/Security, Systems/Compilers, Full-Stack & Embedded) -->
+                    <div class="tab-grid resume-box experience active">
+                        <!-- [CHANGE #15]: Added federated clinical risk calibration submission to Resume -> Experience -->
+                        <div class="tab-item resume-item">
+                            <h4>2025 - 2026</h4>
+                            <h4>Embedded &amp; AI Researcher</h4>
+                            <h4>Samsung R&amp;D (via Dept. of CSE, BUET)</h4>
+                            <p>Conducted research collaboration with Samsung R&amp;D arranged through the Dept. of CSE,
+                                BUET on RTOS wearable sensor lossless compression (paper submitted), alongside submitted
+                                papers on federated clinical risk calibration and empirical IR document triage, plus
+                                CSE 406 RAG security benchmarks.</p>
+                        </div>
+                        <!-- [/CHANGE #15] -->
+                        <div class="tab-item resume-item">
+                            <h4>2025 - 2026</h4>
+                            <h4>Machine Learning &amp; Full-Stack Developer</h4>
+                            <h4>Academic &amp; Open-Source Projects</h4>
+                            <p>Built a multimodal CNN-GBDT ensemble for skin cancer detection deployed on Hugging Face
+                                Spaces, designed OpenAPI-specified information systems (CSE 326), and shipped Linkify
+                                using React, Node.js, and PostgreSQL.</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <h4>2024 - 2025</h4>
+                            <h4>Systems &amp; Compiler Engineer</h4>
+                            <h4>BUET CSE Sessionals</h4>
+                            <p>Implemented a 4-phase C-like compiler (Symbol Table, Flex, ANTLR4, 8086 Assembly ICG),
+                                extended the xv6 OS kernel with IPC &amp; scheduling, and built NS-3 &amp; MQTT IoT
+                                networking systems.</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <h4>2023 - 2024</h4>
+                            <h4>Embedded Systems &amp; Mobile Developer</h4>
+                            <h4>Vyas Robotics &amp; App</h4>
+                            <p>Engineered the Vyas autonomous line-following and QR-card decision robot in C++/Arduino
+                                alongside an Expo / React Native companion app, plus custom 4-bit ALU and 32-bit adder
+                                hardware logic simulations.</p>
+                        </div>
+                    </div>
+                    <!-- [/CHANGE #4] -->
+
+                    <!-- [IDEA #3]: Added dedicated Research tab grid featuring 3 submitted research works (blind-review safe) -->
+                    <div class="tab-grid resume-box research">
+                        <div class="tab-item resume-item">
+                            <h4>2025 - 2026 &bull; Paper Submitted (Under Review)</h4>
+                            <h4>Lossless Compression of Sensor Data for RTOS Devices</h4>
+                            <h4>Dept. of CSE, BUET &amp; Samsung R&amp;D Collaboration</h4>
+                            <p>Designed Pattern Substitution with Pretrained Dictionary + Huffman Coding for ~1 KB
+                                wearable sensor packets, achieving 20&ndash;30% lossless compression ratio while staying
+                                strictly under a 4 KB RAM budget.</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <h4>2026 &bull; Paper Submitted (Under Review)</h4>
+                            <h4>Calibration Drift Mitigation in Federated Clinical Risk Scoring</h4>
+                            <h4>Independent Research &middot; Federated Learning &amp; Health AI</h4>
+                            <p>Developed a lightweight output-space KL-regularization framework over a shared
+                                non-sensitive reference cohort across 5 seeds, reducing inter-client calibration drift
+                                across non-IID clinical sites while preserving macro-F1.</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <h4>2026 &bull; Paper Submitted (Under Review)</h4>
+                            <h4>Temporal Relevance Signals in Document Triage</h4>
+                            <h4>Independent Research &middot; Information Retrieval</h4>
+                            <p>Investigated corpus-growth confounding across 5 rounds of biomedical retrieval, isolating
+                                linear document-triage gains across 10&ndash;50% assessment budgets (details withheld
+                                during blind review).</p>
+                        </div>
+                    </div>
+                    <!-- [/IDEA #3] -->
+
+                    <!-- [IDEA #4]: Grouped Resume -> Skills under 4 scannable category subheadings -->
+                    <div class="tab-grid resume-box skills">
+                        <h3 class="skills-group-title">Languages</h3>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-c-plain"></i>
+                            <p>C</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-c-plus-plus'></i>
+                            <p>C++</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-python'></i>
+                            <p>Python</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-java'></i>
+                            <p>Java</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-javascript'></i>
+                            <p>JavaScript</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-typescript'></i>
+                            <p>TypeScript</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-php-plain"></i>
+                            <p>PHP</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-dart-plain"></i>
+                            <p>Dart</p>
+                        </div>
+
+                        <h3 class="skills-group-title">AI / ML &amp; Data</h3>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-pytorch-original"></i>
+                            <p>PyTorch</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-tensorflow-original"></i>
+                            <p>TensorFlow</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-scikitlearn-plain"></i>
+                            <p>Scikit-learn</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-pandas-plain"></i>
+                            <p>Pandas</p>
+                        </div>
+
+                        <h3 class="skills-group-title">Web &amp; Mobile</h3>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-react'></i>
+                            <p>React.js</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-html5'></i>
+                            <p>HTML5</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-css3'></i>
+                            <p>CSS3</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-nodejs'></i>
+                            <p>Node.js</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-nestjs-plain"></i>
+                            <p>NestJS</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-flutter-plain"></i>
+                            <p>Flutter</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-android-plain"></i>
+                            <p>Android</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-react'></i>
+                            <p>React Native</p>
+                        </div>
+
+                        <h3 class="skills-group-title">Databases, DevOps &amp; Tools</h3>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-postgresql'></i>
+                            <p>PostgreSQL</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-mongodb'></i>
+                            <p>MongoDB</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-mysql-plain"></i>
+                            <p>MySQL</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-oracle-original"></i>
+                            <p>Oracle</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-docker-plain"></i>
+                            <p>Docker</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-googlecloud-plain"></i>
+                            <p>Google Cloud</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-azure-plain"></i>
+                            <p>Azure</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-bash-plain"></i>
+                            <p>Bash</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-git'></i>
+                            <p>Git</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-linux-plain"></i>
+                            <p>Linux</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-arduino-plain"></i>
+                            <p>Arduino</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-postman-plain"></i>
+                            <p>Postman</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-matlab-plain"></i>
+                            <p>MATLAB</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-latex-plain"></i>
+                            <p>LaTeX</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class='bx bxl-figma'></i>
+                            <p>Figma</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <i class="devicon-vscode-plain"></i>
+                            <p>VS Code</p>
+                        </div>
+                    </div>
+                    <!-- [/IDEA #4] -->
+
+                    <!-- [CHANGE #6]: Updated Education details with BUET CSE affiliation and verified coursework from GitHub repositories -->
+                    <div class="tab-grid resume-box education">
+                        <div class="tab-item resume-item">
+                            <h4>2022 - Present</h4>
+                            <h4>B.Sc. in Computer Science &amp; Engineering</h4>
+                            <!-- [CHANGE #11]: Added CGPA 3.59 / 4.00 to portfolio Education entry -->
+                            <h4>BUET &mdash; Dhaka, Bangladesh &middot; CGPA: 3.59 / 4.00</h4>
+                            <!-- [/CHANGE #11] -->
+                            <p>Coursework &amp; sessional implementations across Data Structures &amp; Algorithms (CSE
+                                106/208), OOP (CSE 108), Digital Logic &amp; Computer Architecture (CSE 206/210),
+                                Database Systems (CSE 216), Software &amp; Information System Design (CSE 214/326),
+                                Compilers (CSE 310), OS (CSE 314), AI &amp; ML (CSE 318/329), Networks (CSE 322), and
+                                Cyber Security (CSE 406).</p>
+                        </div>
+                        <div class="tab-item resume-item">
+                            <!-- [CHANGE #18]: Synced Research & Open-Source Engineering card with CV (3 submitted papers) and GitHub (30+ repos across ML, Security, Systems, Web, Embedded) -->
+                            <h4>2023 - Present</h4>
+                            <h4>Research &amp; Open-Source Engineering</h4>
+                            <h4>3 Submitted Papers &amp; 30+ GitHub Repos</h4>
+                            <p>Active across 3 submitted research works—RTOS wearable sensor compression (Samsung R&amp;D
+                                collaboration), federated clinical risk calibration, and empirical IR document triage
+                                (papers under blind review)—alongside 30+ public GitHub repositories spanning
+                                multimodal ML (ISIC CNN-GBDT), RAG security, 8086 compilers, xv6 OS, full-stack web apps
+                                (Linkify), and embedded robotics.</p>
+                            <!-- [/CHANGE #18] -->
+                        </div>
+                    </div>
+                    <!-- [/CHANGE #6] -->
+                </div>
+            </section>
+
+            <!-- PORTFOLIO SECTION -->
+            <section class="section portfolio">
+                <canvas class="particle-canvas"></canvas>
+                <h2 class="title">Portfolio</h2>
+                <div class="tab-box">
+                    <div class="tab-list portfolio-list active">
+                        <h3>My Work</h3>
+                    </div>
+                    <div class="tab-list portfolio-list">
+                        <h3>Focus Areas</h3>
+                    </div>
+                </div>
+                <div class="tab-wrapper">
+                    <!-- [CHANGE #7]: Replaced repeated portrait images with distinct project cards featuring category filter pills, custom icons/badges, real GitHub repos (IR Manuscript, Indirect Prompt Injection, Compiler, OS, Networks, Skin Cancer, Linkify, Vyas, ISD, Chain Reaction, Architecture, Games), and live demo links -->
+                    <div class="tab-grid portfolio-box work active">
+                        <!-- [CHANGE #12]: Updated project count to All (13), added Samsung R&D Lossless Compression card, and anonymized under-review IR manuscript card -->
+                        <!-- [CHANGE #15]: Updated project count to All (14) and added anonymized submitted Federated Clinical Risk Scoring paper card -->
+                        <div class="filter-bar">
+                            <button type="button" class="filter-btn active" data-filter="all">All (14)</button>
+                            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Research</button>
+                            <button type="button" class="filter-btn" data-filter="systems">Systems &amp; Security</button>
+                            <button type="button" class="filter-btn" data-filter="web">Web &amp; Mobile</button>
+                            <button type="button" class="filter-btn" data-filter="embedded">Embedded &amp; Games</button>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="ai">
+                            <div class="project-banner banner-ai">
+                                <span class="project-badge">Research &bull; Under Review</span>
+                                <i class='bx bx-pulse'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Federated Clinical Risk Calibration</h4>
+                                <p>Lightweight output-space KL-regularization framework over a shared non-sensitive
+                                    reference cohort reducing calibration drift across non-IID clinical sites
+                                    (conference submission under review).</p>
+                                <div class="tech-used">
+                                    <p>Python, PyTorch, Federated Learning, Health AI</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="#contact" class="nav-jump" data-section="4">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Inquire</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- [/CHANGE #15] -->
+
+                        <div class="tab-item portfolio-item project-card" data-category="embedded">
+                            <div class="project-banner banner-embedded">
+                                <!-- [CHANGE #14]: Updated Samsung R&D x BUET CSE badge without duration label -->
+                                <span class="project-badge">Samsung R&amp;D &times; BUET CSE &bull; Paper Submitted</span>
+                                <!-- [/CHANGE #14] -->
+                                <i class='bx bx-data'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>RTOS Sensor Data Compression</h4>
+                                <p>Pattern Substitution with Pretrained Dictionary + Huffman Coding for ~1 KB wearable
+                                    sensor packets achieving 20&ndash;30% compression under 4 KB RAM.</p>
+                                <div class="tech-used">
+                                    <p>C / C++, RTOS, Huffman Coding, Embedded Systems</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="#contact" class="nav-jump" data-section="4">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Request Details</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="ai">
+                            <div class="project-banner banner-ai">
+                                <span class="project-badge">Research &bull; Under Review</span>
+                                <i class='bx bx-line-chart'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Temporal Signals in Document Triage</h4>
+                                <p>Empirical study deconfounding corpus-growth effects in multi-round retrieval and
+                                    evaluating linear triage models across assessment budgets (details withheld during
+                                    blind review).</p>
+                                <div class="tech-used">
+                                    <p>Python, Scikit-learn, Information Retrieval, LaTeX</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="#contact" class="nav-jump" data-section="4">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Inquire</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- [/CHANGE #12] -->
+
+                        <div class="tab-item portfolio-item project-card" data-category="ai">
+                            <div class="project-banner banner-ai">
+                                <span class="project-badge">Deep Learning &bull; Live Demo</span>
+                                <i class='bx bx-brain'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Skin Cancer Detection</h4>
+                                <p>Multimodal CNN-GBDT ensemble fusing dermoscopic images with 42 clinical features to
+                                    classify malignant vs. benign lesions, deployed on Hugging Face Spaces.</p>
+                                <div class="tech-used">
+                                    <p>Python, PyTorch Lightning, LightGBM, ONNX, Gradio</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://huggingface.co/spaces/RudraShivm/skin-cancer-detection-demo"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Live HF Demo</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/Skin-Cancer-Detection" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="systems">
+                            <div class="project-banner banner-security">
+                                <span class="project-badge">CSE 406 &bull; AI Security</span>
+                                <i class='bx bx-shield-quarter'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Indirect Prompt Injection via RAG</h4>
+                                <p>Security lab and benchmark testing indirect prompt injection payloads, C2 exfiltration,
+                                    Hines spotlighting, and NB-TPG defenses against RAG agents.</p>
+                                <div class="tech-used">
+                                    <p>Python, FastAPI, React, Ollama, Cyber Security</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/CSE-406-Indirect-Prompt-Injection"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Open Repo</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/CSE-406-Indirect-Prompt-Injection"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="systems">
+                            <div class="project-banner banner-systems">
+                                <span class="project-badge">CSE 310 &bull; Compiler</span>
+                                <i class='bx bx-code-curly'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>C-Like Compiler &amp; 8086 ICG</h4>
+                                <p>4-phase compiler featuring a scoped symbol table, Flex lexical analyzer, ANTLR4
+                                    parser/semantic checker, and peephole-optimized 8086 assembly generator.</p>
+                                <div class="tech-used">
+                                    <p>Java, C++17, Flex, ANTLR4, 8086 Assembly</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/CSE-310-Compiler" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Open Repo</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/CSE-310-Compiler" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="systems">
+                            <div class="project-banner banner-systems">
+                                <span class="project-badge">CSE 314 &bull; Kernel</span>
+                                <i class='bx bx-terminal'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>xv6 Kernel &amp; OS Sessional</h4>
+                                <p>Operating systems implementations covering bash automation, POSIX IPC thread
+                                    synchronization, and custom xv6 kernel scheduling and system calls.</p>
+                                <div class="tech-used">
+                                    <p>C, xv6 Kernel, Bash, POSIX Threads</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/CSE-314-Operating-System" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Open Repo</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/CSE-314-Operating-System" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="systems">
+                            <div class="project-banner banner-systems">
+                                <span class="project-badge">CSE 322 &bull; Networks</span>
+                                <i class='bx bx-network-chart'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Computer Networks &amp; IoT Suite</h4>
+                                <p>Features an IoT MQTT LED controller, NS-3 protocol simulations, and a multi-threaded
+                                    Java socket file-sharing platform.</p>
+                                <div class="tech-used">
+                                    <p>C++, Java Sockets, NS-3, MQTT, IoT</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/CSE-322-Computer-Network" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Open Repo</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/CSE-322-Computer-Network" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="web">
+                            <div class="project-banner banner-web">
+                                <span class="project-badge">Full-Stack &bull; Live Site</span>
+                                <i class='bx bx-package'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Linkify Supply Chain</h4>
+                                <p>Role-based supply chain platform (Retailer, Warehouse, Production, Supplier) with
+                                    order flow, invoice tracking, and analytics.</p>
+                                <div class="tech-used">
+                                    <p>React.js, Node.js, Express, PostgreSQL</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://vermillion-marzipan-f7ee38.netlify.app/" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Live Preview</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/Linkify" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="web">
+                            <div class="project-banner banner-web">
+                                <span class="project-badge">CSE 326 &bull; Architecture</span>
+                                <i class='bx bx-sitemap'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Information System Design</h4>
+                                <p>End-to-end Facebook-like platform design lifecycle: BPMN, Use Case, Class, Sequence,
+                                    and State diagrams, UI mockups, and OpenAPI 3.0 spec.</p>
+                                <div class="tech-used">
+                                    <p>TypeScript, OpenAPI 3.0, UML, BPMN</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/CSE-326-Information-System-Design"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Open Repo</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/CSE-326-Information-System-Design"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="embedded">
+                            <div class="project-banner banner-embedded">
+                                <span class="project-badge">Robotics &amp; Expo App</span>
+                                <i class='bx bx-bot'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Vyas Robot &amp; Companion App</h4>
+                                <p>Autonomous line-following robot game with QR-card decision logic (C++/Arduino) paired
+                                    with an Expo React Native mobile controller app.</p>
+                                <div class="tech-used">
+                                    <p>C++, Arduino, Expo, React Native</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/Vyas-App" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Vyas Mobile App</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/Vyas" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">Vyas Robot Repo</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="ai">
+                            <div class="project-banner banner-ai">
+                                <span class="project-badge">CSE 318 &bull; AI Agent</span>
+                                <i class='bx bx-game'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Chain Reaction AI Game</h4>
+                                <p>Deterministic turn-based strategy game built in Dart with adversarial search heuristics
+                                    for the CSE 318 Artificial Intelligence sessional.</p>
+                                <div class="tech-used">
+                                    <p>Dart, Adversarial Search, Game Theory</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/Chain-Reaction-Game" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Open Repo</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/Chain-Reaction-Game" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="embedded">
+                            <div class="project-banner banner-embedded">
+                                <span class="project-badge">CSE 210 &bull; Hardware</span>
+                                <i class='bx bx-chip'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Computer Architecture Units</h4>
+                                <p>Custom processor architecture designs featuring a 32-bit IEEE floating-point adder and
+                                    4-bit ALU hardware logic implementations.</p>
+                                <div class="tech-used">
+                                    <p>C++, Digital Logic, Processor Design</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/CSE-210-Computer-Architecture"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">Open Repo</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/CSE-210-Computer-Architecture"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">GitHub Repository</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-item portfolio-item project-card" data-category="embedded">
+                            <div class="project-banner banner-embedded">
+                                <span class="project-badge">C++ &amp; JavaFX &bull; Games</span>
+                                <i class='bx bx-joystick'></i>
+                            </div>
+                            <div class="work-info">
+                                <h4>Angry Birds &amp; JavaFX OOP</h4>
+                                <p>Desktop physics game in C++ (iGraphics) and Object-Oriented MVC desktop applications
+                                    built with JavaFX.</p>
+                                <div class="tech-used">
+                                    <p>C++, iGraphics, Java, JavaFX, MVC</p>
+                                </div>
+                                <div class="portfolio-icon work-icon">
+                                    <a href="https://github.com/SudipSaha00002/Project-iGraphics-Angry-Bird-Demo"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="bx bx-arrow-back"></i>
+                                        <span class="tooltip">iGraphics Game</span>
+                                    </a>
+                                    <a href="https://github.com/SudipSaha00002/JavaFX-Project" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class='bx bxl-github'></i>
+                                        <span class="tooltip">JavaFX Repo</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- [/CHANGE #7] -->
+
+                    <!-- [CHANGE #8]: Replaced "Lorem ipsum" placeholder services with Sudip's actual engineering focus areas and wired action arrows to Contact -->
+                    <div class="tab-grid portfolio-box service">
+                        <div class="tab-item portfolio-item">
+                            <div class="portfolio-icon service-icon">
+                                <i class='bx bx-brain icon'></i>
+                                <a href="#contact" class="nav-jump" data-section="4" title="Collaborate on AI/ML">
+                                    <i class='bx bx-arrow-back'></i>
+                                </a>
+                            </div>
+                            <h4>AI / ML &amp; Research</h4>
+                            <p>Multimodal deep learning (PyTorch, CNN-GBDT), Information Retrieval evaluation, and
+                                reproducible empirical experiments.</p>
+                        </div>
+                        <div class="tab-item portfolio-item">
+                            <div class="portfolio-icon service-icon">
+                                <i class='bx bx-code-alt icon'></i>
+                                <a href="#contact" class="nav-jump" data-section="4" title="Collaborate on Web Apps">
+                                    <i class='bx bx-arrow-back'></i>
+                                </a>
+                            </div>
+                            <h4>Full-Stack Web Apps</h4>
+                            <p>Scalable web applications with React, TypeScript, Node.js, NestJS, PostgreSQL, MongoDB,
+                                and OpenAPI-first design.</p>
+                        </div>
+                        <div class="tab-item portfolio-item">
+                            <div class="portfolio-icon service-icon">
+                                <i class='bx bx-terminal icon'></i>
+                                <a href="#contact" class="nav-jump" data-section="4" title="Collaborate on Systems">
+                                    <i class='bx bx-arrow-back'></i>
+                                </a>
+                            </div>
+                            <h4>Systems &amp; Compilers</h4>
+                            <p>Lexers, parsers (Flex/ANTLR4), intermediate code generation, OS kernel extensions (xv6),
+                                and low-level C/C++ tooling.</p>
+                        </div>
+                        <div class="tab-item portfolio-item">
+                            <div class="portfolio-icon service-icon">
+                                <i class='bx bx-shield-quarter icon'></i>
+                                <a href="#contact" class="nav-jump" data-section="4" title="Collaborate on Security">
+                                    <i class='bx bx-arrow-back'></i>
+                                </a>
+                            </div>
+                            <h4>Cybersecurity &amp; LLM Safety</h4>
+                            <p>Evaluating and hardening RAG pipelines against indirect prompt injection, exfiltration,
+                                and adversarial payloads.</p>
+                        </div>
+                        <div class="tab-item portfolio-item">
+                            <div class="portfolio-icon service-icon">
+                                <i class='bx bx-mobile-alt icon'></i>
+                                <a href="#contact" class="nav-jump" data-section="4" title="Collaborate on Mobile">
+                                    <i class='bx bx-arrow-back'></i>
+                                </a>
+                            </div>
+                            <h4>Mobile App Development</h4>
+                            <p>Cross-platform mobile apps using Flutter, Dart, React Native (Expo), and Android SDKs
+                                connected to hardware or REST backends.</p>
+                        </div>
+                        <div class="tab-item portfolio-item">
+                            <div class="portfolio-icon service-icon">
+                                <i class='bx bx-chip icon'></i>
+                                <a href="#contact" class="nav-jump" data-section="4" title="Collaborate on Embedded/IoT">
+                                    <i class='bx bx-arrow-back'></i>
+                                </a>
+                            </div>
+                            <h4>Embedded Systems &amp; IoT</h4>
+                            <p>Arduino robotics, MQTT IoT controllers, NS-3 network simulations, and digital processor
+                                architecture modeling.</p>
+                        </div>
+                    </div>
+                    <!-- [/CHANGE #8] -->
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section class="section contact">
+                <canvas class="particle-canvas"></canvas>
+                <h2 class="title">Contact</h2>
+                <div class="contact-wrapper">
+                    <!-- [CHANGE #9]: Added direct GitHub/Email/Location quick-contact cards and interactive form feedback IDs -->
+                    <div class="contact-details">
+                        <a href="mailto:sudipsaha00002@gmail.com" class="contact-chip">
+                            <i class='bx bx-envelope'></i>
+                            <span>sudipsaha00002@gmail.com</span>
+                        </a>
+                        <!-- [IDEA #6]: Added one-click Copy Email button beside direct email chip -->
+                        <button type="button" id="copy-email-btn" class="contact-chip copy-email-btn">
+                            <i class='bx bx-copy'></i>
+                            <span id="copy-email-text">Copy Email</span>
+                        </button>
+                        <!-- [/IDEA #6] -->
+                        <a href="https://github.com/SudipSaha00002" target="_blank" rel="noopener noreferrer"
+                            class="contact-chip">
+                            <i class='bx bxl-github'></i>
+                            <span>github.com/SudipSaha00002</span>
+                        </a>
+                        <div class="contact-chip">
+                            <i class='bx bx-map'></i>
+                            <span>Dhaka, Bangladesh (BUET CSE)</span>
+                        </div>
+                    </div>
+                    <form action="" class="contact-form" id="contact-form">
+                        <h3>Let's Work Together!</h3>
+                        <div class="field-box">
+                            <input type="text" id="contact-name" placeholder="Full Name" required>
+                            <input type="email" id="contact-email" placeholder="Email Address" required>
+                            <input type="text" id="contact-phone" placeholder="Phone Number (Optional)">
+                            <input type="text" id="contact-subject" placeholder="Email Subject" required>
+                            <textarea id="contact-message" placeholder="Your Message" required></textarea>
+                        </div>
+                        <p class="form-status" id="form-status" aria-live="polite"></p>
+                        <div class="contact-btn">
+                            <button type="submit" class="btn">Send Message</button>
+                        </div>
+                    </form>
+                    <!-- [/CHANGE #9] -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- [IDEA #5]: Added reusable Project Case-Study Modal opened when clicking any project card -->
+    <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="project-badge" id="modal-badge"></span>
+                <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            <h3 class="modal-title" id="modal-title"></h3>
+            <p class="modal-summary" id="modal-summary"></p>
+            <div class="modal-section">
+                <h5>Architecture &amp; Key Highlights</h5>
+                <ul class="modal-highlights" id="modal-highlights"></ul>
+            </div>
+            <div class="modal-section">
+                <h5>Tech Stack</h5>
+                <div class="modal-tech" id="modal-tech"></div>
+            </div>
+            <div class="modal-links" id="modal-links"></div>
+        </div>
+    </div>
+    <!-- [/IDEA #5] -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
